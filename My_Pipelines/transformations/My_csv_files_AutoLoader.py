@@ -39,11 +39,10 @@ def silver_tbl1():
         spark.readStream
         .format("cloudFiles")
         .option("cloudFiles.format",'csv')
-        .option("cloudFiles.schemaEvolutionMode",None)
-        .option("delimeter",",")
+        .option("cloudFiles.schemaEvolutionMode","none")
+        .option("delimiter",",")
         .option("mode","PERMISSIVE")
         .option("cloudFiles.schemaLocation",schema_chkpoint)
-        .option("checkpointLocation","chkpoint_location")
         .option("header",True)
         .schema(wal_health_schema)
         .load(source_path)
