@@ -11,6 +11,7 @@ from pyspark.sql.types import (
 
 source_path = '/Volumes/pyspark_cata/storage_src/csv_files/BigMart Sales.csv'
 schema_chkpoint = '/Volumes/pyspark_cata/storage_src/checkpoint/_schemas/'
+chkpoint_location = '/Volumes/pyspark_cata/storage_src/checkpoint/fileprocess/'
 
 wal_health_schema = StructType([
     StructField("Item_ID",StringType(),True),
@@ -38,7 +39,11 @@ def silver_tbl1():
         spark.readStream
         .format("cloudFiles")
         .option("cloudFiles.format",'csv')
+        .option("cloudFiles.schemaEvolutionMode",None)
+        .option("delimeter",",")
+        .option("mode","PERMISSIVE")
         .option("cloudFiles.schemaLocation",schema_chkpoint)
+        .option("checkpointLocation","chkpoint_location")
         .option("header",True)
         .schema(wal_health_schema)
         .load(source_path)
